@@ -45,14 +45,14 @@ pipeline {
         }
 
         stage('Sonarqube-analysis')
-{
+       {
 
-steps {
+       steps {
               withSonarQubeEnv(credentialsId: 'sonarqube-token') {
                 sh "${scannerHome}/bin/sonar-scanner"
               }
             }
-}
+       }
 
         stage('Verify Artifact') {
             steps {
