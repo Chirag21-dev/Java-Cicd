@@ -52,7 +52,8 @@ pipeline {
                 sh """ ${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=Chirag21-dev_Java-Cicd \
                -Dsonar.organization=Chirag21-dev \
                -Dsonar.sources=. \
-               -Dsonar.host.url=https://sonarcloud.io """
+               -Dsonar.host.url=https://sonarcloud.io 
+               """
               }
             }
        }
