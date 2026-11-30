@@ -10,6 +10,7 @@ pipeline {
     environment {
         APP_NAME = 'webapp'
         MAVEN_OPTS = '-Dmaven.repo.local=$WORKSPACE/.m2/repository'
+        scannerHome = tool 'lil-sonar-tool'
     }
 
     stages {
@@ -42,6 +43,16 @@ pipeline {
                 '''
             }
         }
+
+        stage('Sonarqube-analysis')
+{
+
+steps {
+              withSonarQubeEnv(credentialsId: 'sonarqube-token') {
+                sh "${scannerHome}/bin/sonar-scanner"
+              }
+            }
+}
 
         stage('Verify Artifact') {
             steps {
