@@ -10,7 +10,7 @@ pipeline {
     environment {
         APP_NAME = 'webapp'
         MAVEN_OPTS = '-Dmaven.repo.local=$WORKSPACE/.m2/repository'
-        scannerHome = tool 'lil-sonar-tool'
+        scannerHome = tool 'sonar-scanner'
     }
 
     stages {
@@ -48,7 +48,7 @@ pipeline {
        {
 
        steps {
-              withSonarQubeEnv(credentialsId: 'sonarqube-token') {
+              withSonarQubeEnv(credentialsId: 'sonarqube-token', , installationName: 'sonar-scanner') {
                 sh "${scannerHome}/bin/sonar-scanner"
               }
             }
