@@ -10,7 +10,7 @@ pipeline {
     environment {
         APP_NAME = 'webapp'
         MAVEN_OPTS = '-Dmaven.repo.local=$WORKSPACE/.m2/repository'
-        scannerHome = tool 'sonar-scanner'
+        #scannerHome = tool 'sonar-scanner'
     }
 
     stages {
