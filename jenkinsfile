@@ -200,8 +200,8 @@ stage('Trigger CD Pipeline') {
         steps {
         build job: 'java-cd-pipeline',
               parameters: [
-                  string(name: 'IMAGE_NAME', value: IMAGE_NAME),
-                  string(name: 'IMAGE_TAG', value: TAG),
+                  string(name: 'IMAGE_NAME', value: webapp),
+                  string(name: 'IMAGE_TAG', value: ${BUILD_NUMBER}),
               ],
               wait: false
     }
