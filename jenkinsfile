@@ -12,7 +12,9 @@ pipeline {
         MAVEN_OPTS = '-Dmaven.repo.local=$WORKSPACE/.m2/repository'
         #scannerHome = tool 'sonar-scanner'
     } */
-
+    environment{
+    IMAGE_NAME='chiragks1/webapp:${BUILD_NUMBER}'
+    }
     stages {
 
         stage('Checkout') {
@@ -141,6 +143,14 @@ sh '''
 }
 }
 }
+stage('Deploy to Production') {
+            steps {
+                sh '''
+                    chmod +x deploy.sh
+                    ./deploy.sh
+                '''
+            }
+        }
 /*stage('Docker Run') {
     steps {
         sh '''
