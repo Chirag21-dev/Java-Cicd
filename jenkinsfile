@@ -13,7 +13,7 @@ pipeline {
         #scannerHome = tool 'sonar-scanner'
     } */
     environment{
-    DOCKER_IMAGE='chiragks1/webapp:${BUILD_NUMBER}'
+    DOCKER_IMAGE = 'chiragks1/webapp:${BUILD_NUMBER}'
     }
     stages {
 
@@ -146,6 +146,7 @@ sh '''
 stage('Deploy to Production') {
             steps {
                 sh '''
+                    echo "Deploying image: $DOCKER_IMAGE"
                     chmod +x deploy.sh
                     ./deploy.sh
                 '''
