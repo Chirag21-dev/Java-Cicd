@@ -13,7 +13,7 @@ pipeline {
         #scannerHome = tool 'sonar-scanner'
     } */
     environment{
-    IMAGE_NAME='chiragks1/webapp:${BUILD_NUMBER}'
+    DOCKER_IMAGE='chiragks1/webapp:${BUILD_NUMBER}'
     }
     stages {
 
