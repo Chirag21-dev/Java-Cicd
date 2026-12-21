@@ -195,7 +195,7 @@ stage('OWASP ZAP Scan') {
                 allowEmptyArchive: true
             )
         }
-    }*/
+    }
 stage('Trigger CD Pipeline') {
         steps {
         build job: 'java-cd-pipeline',
@@ -205,6 +205,6 @@ stage('Trigger CD Pipeline') {
               ],
               wait: false
     }
-}
+}*/
 }
 }
